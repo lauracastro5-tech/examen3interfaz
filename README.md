@@ -99,3 +99,37 @@ El script verifica:
 - Selección por listas, corte `0:4:2`, máscara por umbral `>= 350 W` y selección de un solo dato.
 - Lanzamiento de excepciones controladas para selecciones vacías y archivos inválidos (`tabla_vacia.csv`, `no_rectangular.csv`, `valores_texto.csv`, `potencia_negativa.csv`).
 
+
+---
+
+## Instalación y ejecución en Linux (Ubuntu/Debian/Mint)
+
+Probado en Linux Mint (Ubuntu 22.04) con Python 3.10+ y g++ 11.
+
+### 1. Dependencias del sistema
+```bash
+sudo apt install python3-tk python3-venv python3-pip build-essential
+```
+
+### 2. Entorno virtual y librerías
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Compilar el motor C++
+En Linux el conector busca un ejecutable llamado `motor` (sin `.exe`) en la raíz del proyecto:
+```bash
+g++ -O2 -std=c++17 -o motor motor.cpp
+```
+
+### 4. Ejecutar
+```bash
+python main.py
+```
+
+### 5. Pruebas automáticas
+```bash
+python test_verificacion.py
+```
