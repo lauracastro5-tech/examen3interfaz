@@ -3,3 +3,8 @@ __pycache__/
 temp_*.csv
 *.exe
 
+venv/
+__pycache__/
+motor
+temp_in.csv
+temp_out.csv
